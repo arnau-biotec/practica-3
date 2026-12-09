@@ -1,0 +1,5 @@
+muestra_01.fasta: 3
+muestra_02.fasta: 2
+muestra_03.fasta: 4
+muestra_04.fasta: 1
+muestra_05.fasta: 5

@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Recibir el gen de interes y el archivo de entrada
+gen_interes="$1"
+archivo_entrada="$2"
+
+# Definir los nombres de los archivos de salida
+archivo_resultados="resultados.txt"
+archivo_informe="informe_expresion.txt"
+
+# Buscar el gen y guardar las coincidencias
+grep "$gen_interes" "$archivo_entrada" > "$archivo_resultados"
+
+# Contar el numero de coincidencias encontradas
+numero_coincidencias=$(wc -l < "$archivo_resultados")
+
+# Mostrar los resultados por pantalla
+echo "Gen analizado: $gen_interes"
+echo "Coincidencias encontradas: $numero_coincidencias"
+
+# Crear el archivo de informe
+echo "Analisis de expresion genica" > "$archivo_informe"
+echo "Gen analizado: $gen_interes" >> "$archivo_informe"
+echo "Coincidencias encontradas: $numero_coincidencias" >> "$archivo_informe"
